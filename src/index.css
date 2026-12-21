@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Official Weichie-inspired tactile warm editorial palette */
+  --color-paper: #f4efea;
+  --color-paper-soft: #faf7f4;
+  --color-paper-deep: #e9e1d8;
+  --color-obsidian: #141413;
+  --color-obsidian-soft: #1e1d1b;
+  --color-umber: #5f5952;
+  --color-stone: #8a8279;
+  --color-hairline: #d6cdc2;
+  --color-hairline-dark: #2c2926;
+  --color-coral: #ff4f31;
+}
+
+@layer base {
+  html {
+    background-color: #f4efea;
+    color: #141413;
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: #f4efea;
+    color: #141413;
+    overflow-x: hidden;
+  }
+}
+
+/* Subtle paper grain overlay for warm tactile print finish */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  font-weight: 400;
+}
+
+.tabular-nums-strict {
+  font-variant-numeric: tabular-nums;
+}
+
+.line-mask {
+  overflow: hidden;
+  display: block;
+}
+
+/* Animated sliding link underline */
+.editorial-link {
+  position: relative;
+  display: inline-block;
+}
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.editorial-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Smooth fill-sweep editorial button */
+.btn-sweep {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-sweep::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--sweep-color, #ff4f31);
+  transform: translateY(102%);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+  border-radius: inherit;
+}
+.btn-sweep:hover::before {
+  transform: translateY(0%);
+}
+.btn-sweep:disabled::before {
+  transform: translateY(102%);
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f4efea;
+}
+::-webkit-scrollbar-thumb {
+  background: #c8beb2;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #141413;
+}
