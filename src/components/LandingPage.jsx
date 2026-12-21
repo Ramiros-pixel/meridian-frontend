@@ -589,7 +589,7 @@ export default function LandingPage({ onOpenAuth }) {
       <section id="tarif" className="mx-auto max-w-[1440px] px-6 py-20 md:px-14 md:py-28">
         <div className="ed-reveal mb-12 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <div className="text-[13px] font-medium text-[#5f5952]">Paket token · Midtrans Snap</div>
+            <div className="text-[13px] font-medium text-[#5f5952]">Paket token · Saweria</div>
             <h2 className="mt-3 text-[36px] font-light leading-[1.06] tracking-[-0.03em] text-[#141413] sm:text-[54px]">
               Bayar sesuai{' '}
               <em className="font-editorial text-[1.08em] italic">pemakaian.</em>
@@ -663,7 +663,7 @@ export default function LandingPage({ onOpenAuth }) {
 
           <div className="mt-20 flex flex-col justify-between gap-4 border-t border-[#2c2926] pt-8 text-[12.5px] text-[#8a8279] sm:flex-row">
             <span>© 2026 Meridian Analytics.</span>
-            <span>Flask · Celery · Redis · Gemini AI · Midtrans</span>
+            <span>Flask · Celery · Redis · Gemini AI · Saweria</span>
           </div>
 
           {/* Massive studio wordmark */}
